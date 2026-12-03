@@ -1,0 +1,106 @@
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Consulta de CEP</title>
+
+    <style>
+
+        body {
+            font-family: 'Segoe UI';
+            color: #414141;
+            margin: 30px;
+        }
+
+        .cartao {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border: 1px solid rgb(188, 245, 255);
+            border-radius: 5px;
+            padding: 20px;
+            font-family: 'Segoe UI';
+            color: rgb(123, 233, 248);
+            margin-top: 20px;
+            max-width: 500px;
+        }
+
+        h4 {
+            margin: 0;
+        }
+
+        input {
+            padding: 8px;
+            border: 1px solid rgb(147, 231, 252);
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: rgb(147, 242, 255);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Consulta de CEP</h1>
+
+    <form action="/buscarcep" method="POST">
+
+        <input
+            type="text"
+            name="cep"
+            placeholder="Digite seu CEP"
+            required
+        >
+
+        <button type="submit">Buscar</button>
+
+    </form>
+
+    {% if erro %}
+        <h3>{{ erro }}</h3>
+    {% endif %}
+
+    {% if endereco %}
+
+        <div class="cartao">
+
+            <h4>CEP: {{ endereco['cep'] }}</h4>
+
+            <h2>{{ endereco['logradouro'] }}</h2>
+
+            <p><strong>Complemento:</strong>
+                {{ endereco['complemento'] }}
+            </p>
+
+            <p><strong>Bairro:</strong>
+                {{ endereco['bairro'] }}
+            </p>
+
+            <p><strong>Cidade:</strong>
+                {{ endereco['localidade'] }}
+            </p>
+
+            <p><strong>Estado:</strong>
+                {{ endereco['uf'] }}
+            </p>
+
+            <p><strong>DDD:</strong>
+                {{ endereco['ddd'] }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</body>
+</html>
